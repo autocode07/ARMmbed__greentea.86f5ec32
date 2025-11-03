@@ -567,20 +567,31 @@ def get_result_overlay_testcases_dropdown_menu(result_div_id, test_results):
     @details This function will create the HTML for the result overlay's testcases dropdown menu
     @return String containing the HTML test overlay's testcase dropdown menu
     """
-
-    testcase_results_div_id = "%s_testcase" % result_div_id
-    testcase_results_info = ""
-
-    # Loop through the test cases giving them a number to create a unique id
-    for index, (testcase_result_name, testcase_result) in enumerate(test_results['testcase_result'].items()):
-        testcase_results_info += get_result_overlay_testcase_dropdown(result_div_id, index, testcase_result_name, testcase_result)
-
-    result_testcases_dropdown = get_dropdown_html(testcase_results_div_id,
-                                                  "Testcase Results",
-                                                  testcase_results_info,
-                                                  sub_dropdown=True)
-
-    return result_testcases_dropdown
+    
+    # Create unique div id for the testcases dropdown
+    testcases_div_id = "%s_testcases" % result_div_id
+    
+    # Get testcase results from the test results
+    testcase_results = test_results.get('testcase_result', {})
+    
+    # If no testcases, return empty string
+    if not testcase_results:
+        return ""
+    
+    # Generate HTML for all individual testcase dropdowns
+    testcases_content = ""
+    for index, (testcase_result_name, testcase_result) in enumerate(testcase_results.items()):
+        testcases_content += get_result_overlay_testcase_dropdown(result_div_id, 
+                                                                 index, 
+                                                                 testcase_result_name, 
+                                                                 testcase_result)
+    
+    # Create the main testcases dropdown containing all individual testcase dropdowns
+    testcases_dropdown = get_dropdown_html(testcases_div_id,
+                                          "Test Cases",
+                                          testcases_content)
+    
+    return testcases_dropdown
 
 def get_result_overlay_dropdowns(result_div_id, test_results):
     """! Get the HTML for a test overlay's dropdown menus
